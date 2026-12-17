@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apex FPV - 3D Racing</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Cockpit Overlay -->
+  <div id="cockpit" class="hidden">
+    <div id="steering-wheel">
+      <div class="wheel-ring"></div>
+      <div class="wheel-spoke-center"></div>
+      <div class="wheel-spoke-left"></div>
+      <div class="wheel-spoke-right"></div>
+    </div>
+    <div id="dashboard"></div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-box hud-top-left">
+      <div class="hud-label">POS</div>
+      <div class="hud-value" id="hud-pos">6 / 6</div>
+    </div>
+    <div class="hud-box hud-top-center">
+      <div class="hud-label">LAP</div>
+      <div class="hud-value" id="hud-lap">1 / 3</div>
+    </div>
+    <div class="hud-box hud-top-right">
+      <div class="hud-label">TIME</div>
+      <div class="hud-value" id="hud-time">00:00.0</div>
+    </div>
+    <div class="hud-box hud-bottom-right">
+      <div class="hud-value" id="hud-speed">0</div>
+      <div class="hud-label">KM/H</div>
+    </div>
+    <canvas id="minimap" width="140" height="140"></canvas>
+  </div>
+
+  <!-- Touch Controls for Mobile Safari -->
+  <div id="touch-controls" class="hidden">
+    <div class="touch-group">
+      <button id="btn-left" class="touch-btn">◀</button>
+      <button id="btn-right" class="touch-btn">▶</button>
+    </div>
+    <div class="touch-group">
+      <button id="btn-brake" class="touch-btn brake">■</button>
+      <button id="btn-gas" class="touch-btn gas">▲</button>
+    </div>
+  </div>
+
+  <!-- Start Menu -->
+  <div id="menu-overlay" class="overlay">
+    <div class="panel">
+      <h1>APEX <span>FPV</span></h1>
+      <p class="subtitle">First-Person 3D Circuit Racing</p>
+
+      <div class="lap-select">
+        <span>LAPS</span>
+        <div class="lap-buttons">
+          <button class="lap-btn" data-laps="1">1</button>
+          <button class="lap-btn active" data-laps="3">3</button>
+          <button class="lap-btn" data-laps="5">5</button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="primary-btn">START RACE</button>
+      <p class="controls-hint">Desktop: W/A/S/D or Arrow Keys • Mobile: On-screen buttons</p>
+    </div>
+  </div>
+
+  <!-- Countdown -->
+  <div id="countdown" class="hidden">3</div>
+
+  <!-- Finish Screen -->
+  <div id="finish-overlay" class="overlay hidden">
+    <div class="panel">
+      <h2 id="finish-title">RACE FINISHED</h2>
+      <div class="finish-stats">
+        <div><span>POSITION</span><strong id="finish-pos">1st</strong></div>
+        <div><span>TOTAL TIME</span><strong id="finish-time">01:23.4</strong></div>
+      </div>
+      <button id="restart-btn" class="primary-btn">RACE AGAIN</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
